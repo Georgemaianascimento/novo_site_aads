@@ -199,6 +199,43 @@
         </div>
     </div>
 
+    <!-- MODAL TESTE DE PERÍCIA -->
+    <div id="modalTestePerincia" class="modal">
+        <div class="modal-teste-perincia">
+            <div class="resultado-teste">
+                <h2 id="nomePericiaModal"></h2>
+                <div class="resultado-caixa">
+                    <div class="resultado-d20">
+                        <div id="d20Resultado" class="d20-numero">-</div>
+                        <div class="d20-label">D20</div>
+                    </div>
+                    <div class="resultado-calc">
+                        <div class="calc-linha">
+                            <span id="atributoUsado"></span>
+                            <span id="bonusAtributoModal"></span>
+                        </div>
+                        <div class="calc-linha">
+                            <span>Treino:</span>
+                            <span id="bonusTreinoModal"></span>
+                        </div>
+                        <div class="calc-linha">
+                            <span>Outros:</span>
+                            <span id="bonusOutrosModal"></span>
+                        </div>
+                        <div class="calc-linha resultado-total">
+                            <span>TOTAL:</span>
+                            <span id="totalResultado" class="valor-total"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tipo-resultado">
+                    <span id="tipoResultado"></span>
+                </div>
+            </div>
+            <button class="btn-fechar-modal" onclick="fecharModalTestePerincia()">Fechar</button>
+        </div>
+    </div>
+
     <!-- MODAL ADICIONAR PODER/MAGIA -->
     <div id="modalPoderMagia" class="modal">
         <div class="modal-poder-magia">

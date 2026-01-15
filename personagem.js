@@ -1,5 +1,36 @@
 let personagem = null;
 
+const periciasAtributos = {
+    Acrobacia: 'DES',
+    Atletismo: 'FOR',
+    Furtividade: 'DES',
+    Iniciativa: 'DES',
+    Percepção: 'SAB',
+    Investigação: 'INT',
+    Vontade: 'SAB',
+    Luta: 'FOR',
+    Pontaria: 'DES',
+    Misticismo: 'INT',
+    Religião: 'SAB',
+    Diplomacia: 'CAR',
+    Enganação: 'CAR',
+    Intimidação: 'CAR',
+    Cura: 'SAB',
+    Fortitude: 'CON',
+    Reflexos: 'DES',
+    Sobrevivência: 'SAB',
+    Conhecimento: 'INT',
+    Guerra: 'INT',
+    Nobreza: 'INT',
+    Jogatina: 'CAR',
+    Pilotagem: 'DES',
+    Cavalgar: 'DES',
+    Ofício: 'INT',
+    Atuação: 'CAR',
+    Ladinagem: 'DES'
+};
+
+
 function carregarPersonagem() {
     const personagemAtivo = localStorage.getItem('personagemAtivo');
     if (!personagemAtivo) {
@@ -53,13 +84,11 @@ function carregarPodereseMagias() {
     const personagensObj = personagensData ? JSON.parse(personagensData) : {};
     
     let poderes = [
-        { nome: 'Poder 1', descricao: 'Descrição do poder 1', padrao: true },
-        { nome: 'Poder 2', descricao: 'Descrição do poder 2', padrao: true }
+
     ];
 
     let magias = [
-        { nome: 'Magia Acelerada - Aprimore', descricao: 'Muda a execução da magia para ação livre. Você só pode aplicar este aprimoramento em magias com execução de movimento, padrão ou completa e só pode lançar uma magia como ação livre por rodada. Custo: +4 PM. Pré-requisito: lançar magias de 2º círculo', padrao: true },
-        { nome: 'Magia limitada', descricao: 'Você soma seu atributo-chave no limite de PM que pode gastar numa magia. Por exemplo, um arcanista de 5º nível com int 4 e este poder pode gastar até 9 PM em cada magia.', padrao: true }
+
     ];
 
     // Carregar poderes e magias salvos do localStorage
@@ -150,26 +179,124 @@ function trocarAbaPoderMagia(aba, elemento) {
 }
 
 function carregarPericias() {
+    // Definir perícias com seus atributos padrão
     const pericias = [
-        'Acrobacia', 'Adestramento', 'Atletismo', 'Atuação', 'Cavalgar',
-        'Conhecimento', 'Cura', 'Diplomacia', 'Enganação', 'Fortitude',
-        'Furtividade', 'Guerra', 'Iniciativa', 'Intimidação', 'Investigação',
-        'Jogatina', 'Ladinagem', 'Luta', 'Misticismo', 'Nobreza',
-        'Ofício', 'Percepção', 'Pilotagem', 'Pontaria', 'Reflexos',
-        'Religião', 'Sobrevivência', 'Vontade'
+        { nome: 'Acrobacia', atributo: 'DES' },
+        { nome: 'Adestramento', atributo: 'CAR' },
+        { nome: 'Atletismo', atributo: 'FOR' },
+        { nome: 'Atuação', atributo: 'CAR' },
+        { nome: 'Cavalgar', atributo: 'DES' },
+        { nome: 'Conhecimento', atributo: 'INT' },
+        { nome: 'Cura', atributo: 'SAB' },
+        { nome: 'Diplomacia', atributo: 'CAR' },
+        { nome: 'Enganação', atributo: 'CAR' },
+        { nome: 'Fortitude', atributo: 'CON' },
+        { nome: 'Furtividade', atributo: 'DES' },
+        { nome: 'Guerra', atributo: 'INT' },
+        { nome: 'Iniciativa', atributo: 'DES' },
+        { nome: 'Intimidação', atributo: 'CAR' },
+        { nome: 'Investigação', atributo: 'INT' },
+        { nome: 'Jogatina', atributo: 'CAR' },
+        { nome: 'Ladinagem', atributo: 'DES' },
+        { nome: 'Luta', atributo: 'FOR' },
+        { nome: 'Misticismo', atributo: 'INT' },
+        { nome: 'Nobreza', atributo: 'INT' },
+        { nome: 'Ofício', atributo: 'INT' },
+        { nome: 'Percepção', atributo: 'SAB' },
+        { nome: 'Pilotagem', atributo: 'DES' },
+        { nome: 'Pontaria', atributo: 'DES' },
+        { nome: 'Reflexos', atributo: 'DES' },
+        { nome: 'Religião', atributo: 'SAB' },
+        { nome: 'Sobrevivência', atributo: 'SAB' },
+        { nome: 'Vontade', atributo: 'CAR' }
     ];
 
+    // Obter valores dos atributos
+    const atributosValores = {
+        'FOR': parseInt(document.getElementById('atributo-FOR')?.value || 10),
+        'DES': parseInt(document.getElementById('atributo-DES')?.value || 10),
+        'CON': parseInt(document.getElementById('atributo-CON')?.value || 10),
+        'INT': parseInt(document.getElementById('atributo-INT')?.value || 10),
+        'SAB': parseInt(document.getElementById('atributo-SAB')?.value || 10),
+        'CAR': parseInt(document.getElementById('atributo-CAR')?.value || 10)
+    };
+
+    // Obter nível do personagem
+    const nivelPersonagem = parseInt(document.getElementById('inputNivel')?.value || 1);
+
+    // Calcular bônus de treinamento baseado no nível
+    let bonusTreinamento = 0;
+    if (nivelPersonagem >= 15) {
+        bonusTreinamento = 6;
+    } else if (nivelPersonagem >= 7) {
+        bonusTreinamento = 4;
+    } else {
+        bonusTreinamento = 2;
+    }
+
     const container = document.getElementById('periciasContainer');
-    container.innerHTML = pericias.map((pericia, i) => {
-        const bonus = parseInt(document.querySelector(`input[data-pericia="${i}"]`)?.value || 0);
-        return `
-        <div class="item-lista">
-            <div class="item-dado" onclick="rolarD20Pericia('${pericia}', ${bonus})"><img src="d20.svg" alt="D20" style="width: 20px; height: 20px; object-fit: contain;"></div>
-            <span class="item-nome">${pericia}</span>
-            <input type="number" class="item-valor" data-pericia="${i}" value="0" onchange="salvarDados(); carregarPericias()">
-        </div>
+    
+    let html = `
+        <table class="tabela-pericias">
+            <thead>
+                <tr>
+                    <th style="width: 25px;"></th>
+                    <th style="text-align: left;">PERÍCIAS</th>
+                    <th style="width: 50px; text-align: center;">TOTAL</th>
+                    <th style="width: 60px; text-align: center;">Atributo</th>
+                    <th style="width: 40px; text-align: center;">Treino</th>
+                    <th style="width: 50px; text-align: center;">Outros</th>
+                </tr>
+            </thead>
+            <tbody>
     `;
-    }).join('');
+
+    pericias.forEach((pericia, i) => {
+        // Obter atributo selecionado (padrão ou customizado)
+        const atributoSelecionado = document.querySelector(`select[data-pericia-atributo="${i}"]`)?.value || pericia.atributo;
+        
+        // Obter se é treinado
+        const isTreinado = document.querySelector(`input[data-pericia-treino="${i}"]`)?.checked || false;
+        
+        // Obter modificadores adicionais (outros)
+        const outrosValor = parseInt(document.querySelector(`input[data-pericia-outros="${i}"]`)?.value || 0);
+        
+        // Obter o valor do atributo chave (sem modificador)
+        const valorAtributo = atributosValores[atributoSelecionado];
+        
+        // Calcular bônus de treinamento a ser aplicado
+        const bonusTreinoAplicado = isTreinado ? bonusTreinamento : 0;
+        
+        // Calcular total (atributo + treino + outros)
+        const total = valorAtributo + bonusTreinoAplicado + outrosValor;
+
+        html += `
+            <tr>
+                <td><img src="d20.svg" alt="D20" class="btn-d20" onclick="rolarD20Pericia('${pericia.nome}', ${i})" style="width: 24px; height: 24px; cursor: pointer;"></td>
+                <td class="pericia-nome">${pericia.nome}</td>
+                <td class="pericia-total">${total >= 0 ? '+' : ''}${total}</td>
+                <td>
+                    <select class="select-atributo" data-pericia-atributo="${i}" data-perincia="${i}" onchange="salvarDados(); carregarPericias()">
+                        <option value="FOR" ${atributoSelecionado === 'FOR' ? 'selected' : ''}>FOR</option>
+                        <option value="DES" ${atributoSelecionado === 'DES' ? 'selected' : ''}>DES</option>
+                        <option value="CON" ${atributoSelecionado === 'CON' ? 'selected' : ''}>CON</option>
+                        <option value="INT" ${atributoSelecionado === 'INT' ? 'selected' : ''}>INT</option>
+                        <option value="SAB" ${atributoSelecionado === 'SAB' ? 'selected' : ''}>SAB</option>
+                        <option value="CAR" ${atributoSelecionado === 'CAR' ? 'selected' : ''}>CAR</option>
+                    </select>
+                </td>
+                <td><input type="checkbox" class="checkbox-treino" data-pericia-treino="${i}" data-perincia="${i}" ${isTreinado ? 'checked' : ''} onchange="salvarDados(); carregarPericias()"></td>
+                <td><input type="number" class="input-pequeno" data-pericia-outros="${i}" value="${outrosValor}" onchange="salvarDados(); carregarPericias()"></td>
+            </tr>
+        `;
+    });
+
+    html += `
+            </tbody>
+        </table>
+    `;
+
+    container.innerHTML = html;
 }
 
 function carregarAtaques() {
@@ -275,13 +402,75 @@ function rolarDado(lados, nome) {
     document.getElementById('modalResultado').classList.add('ativo');
 }
 
-function rolarD20Pericia(nomePericia, bonus) {
-    const d20 = Math.floor(Math.random() * 20) + 1;
-    const total = d20 + bonus;
+function rolarD20Pericia(nomePericia, indicePeriencia) {
+    // Busca o atributo selecionado para a perícia
+    const selectAtributo = document.querySelector(`select[data-perincia="${indicePeriencia}"]`);
+    const atributoSelecionado = selectAtributo ? selectAtributo.value : periciasAtributos[nomePericia];
     
-    document.getElementById('nomeDado').textContent = `${nomePericia}`;
-    document.getElementById('numeroResultado').innerHTML = `<strong>D20: ${d20} + ${bonus} = ${total}</strong>`;
-    document.getElementById('modalResultado').classList.add('ativo');
+    // Busca o checkbox de treino
+    const checkboxTreino = document.querySelector(`input[type="checkbox"][data-perincia="${indicePeriencia}"]`);
+    const temTreino = checkboxTreino ? checkboxTreino.checked : false;
+    
+    // Busca o campo "Outros"
+    const inputOutros = document.querySelector(`input[data-perincia-outros="${indicePeriencia}"]`);
+    const outrosValor = inputOutros ? parseInt(inputOutros.value) || 0 : 0;
+    
+    // Pega o nível do personagem
+    const nivelPersonagem = parseInt(document.getElementById('inputNivel').value) || 1;
+    
+    // Pega o valor do atributo chave (sem modificador)
+    const valorAtributo = parseInt(document.getElementById(`atributo-${atributoSelecionado}`).value) || 0;
+    
+    // Calcula o bônus de treino baseado no nível
+    let bonusTreino = 0;
+    if (temTreino) {
+        if (nivelPersonagem >= 15) bonusTreino = 6;
+        else if (nivelPersonagem >= 7) bonusTreino = 4;
+        else bonusTreino = 2;
+    }
+    
+    // Rola o d20
+    const d20 = Math.floor(Math.random() * 20) + 1;
+    
+    // Calcula o total: d20 + atributo + treino + outros
+    const total = d20 + valorAtributo + bonusTreino + outrosValor;
+    
+    // Determina o tipo de resultado
+    let tipoResultado = '';
+    let corResultado = '';
+    if (d20 === 20) {
+        tipoResultado = '✨ CRÍTICO SUCESSO! ✨';
+        corResultado = '#FFD700';
+    } else if (d20 === 1) {
+        tipoResultado = '✗ CRÍTICA FALHA! ✗';
+        corResultado = '#FF6B6B';
+    } else if (total >= 15) {
+        tipoResultado = '✓ SUCESSO';
+        corResultado = '#4CAF50';
+    } else {
+        tipoResultado = '✗ FALHA';
+        corResultado = '#FF9800';
+    }
+    
+    // Preenche o modal
+    document.getElementById('nomePericiaModal').textContent = nomePericia.toUpperCase();
+    document.getElementById('d20Resultado').textContent = d20;
+    document.getElementById('d20Resultado').style.color = corResultado;
+    document.getElementById('atributoUsado').textContent = `${atributoSelecionado}:`;
+    document.getElementById('bonusAtributoModal').textContent = valorAtributo >= 0 ? `+${valorAtributo}` : `${valorAtributo}`;
+    document.getElementById('bonusTreinoModal').textContent = temTreino ? `+${bonusTreino}` : '+0';
+    document.getElementById('bonusOutrosModal').textContent = outrosValor >= 0 ? `+${outrosValor}` : `${outrosValor}`;
+    document.getElementById('totalResultado').textContent = total;
+    document.getElementById('totalResultado').style.color = corResultado;
+    document.getElementById('tipoResultado').textContent = tipoResultado;
+    document.getElementById('tipoResultado').style.color = corResultado;
+    
+    // Mostra o modal
+    document.getElementById('modalTestePerincia').classList.add('ativo');
+}
+
+function fecharModalTestePerincia() {
+    document.getElementById('modalTestePerincia').classList.remove('ativo');
 }
 
 function fecharModal() {
